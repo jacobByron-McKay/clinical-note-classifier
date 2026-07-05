@@ -1,9 +1,8 @@
-# Walkthrough — how this project works, in plain English
+# How it works — a plain-English tour
 
-A guided tour so you understand every part and can explain it without notes. The
-project asks a simple, practical question — *does a large language model beat a
-plain trained model at sorting clinical text into categories?* — and answers it
-with numbers.
+A tour of what each part of the project does and why. The project asks a simple,
+practical question — *does a large language model beat a plain trained model at
+sorting clinical text into categories?* — and answers it with numbers.
 
 ## The one-paragraph version
 
@@ -48,10 +47,6 @@ have.
 **Result:** 95% accuracy. The only real confusion is dengue vs typhoid — two
 tropical fevers with overlapping symptoms.
 
-> **If asked:** "What's your baseline?" → "TF-IDF into a linear model — the
-> standard cheap, interpretable text classifier. It sets the bar the LLM has to
-> clear."
-
 ## 3. The Llama — `src/llm.py`
 
 **What it does.** Sends each test description to a **local Llama-3.1-8B** (running
@@ -77,10 +72,6 @@ the LLM gets none (zero-shot) or 22 (few-shot). This is the honest way to ask
 **Result:** zero-shot 50%, few-shot 62%. Few-shot helps a lot, but it's still far
 below the trained baseline.
 
-> **If asked:** "Did the LLM beat the baseline?" → "No — 62% few-shot vs 95%. With
-> labelled data and a fixed taxonomy, a trained model wins on accuracy, cost and
-> speed. That's the point of the project: knowing when the LLM is the wrong tool."
-
 ## 4. The comparison — `src/compare.py`
 
 Loads both sets of predictions, computes accuracy and macro-F1 for each approach,
@@ -88,19 +79,15 @@ prints the table and draws the bar chart. **Macro-F1** just means the average
 per-class score, so a model can't look good by only nailing the common classes —
 it has to do well across all 22.
 
-## The lesson (and the story to tell)
+## The takeaway
 
-*"I built a clinical-text classifier and used it to test a real question: does an
-LLM beat a trained model? On a task with labelled data and fixed categories, a
-cheap TF-IDF model beat a local Llama decisively — 95% vs 62% few-shot — for a
-fraction of the cost and latency. The value isn't the classifier; it's showing
-the judgement to pick the right tool, and the ability to evaluate an LLM honestly
-rather than assume the newest thing is best. LLMs earn their place on the
-open-ended tasks — summarising or extracting from free text — where there's no
-trained baseline to beat."*
-
-That covers classic ML, hands-on local-LLM use, evaluation, and engineering
-judgement — the things these roles screen for.
+On a task with labelled data and a fixed set of categories, a cheap TF-IDF model
+beat a local Llama decisively — 95% vs 62% few-shot — for a fraction of the cost
+and latency. The value isn't the classifier; it's the judgement to pick the right
+tool, and the ability to evaluate an LLM honestly rather than assume the newest
+thing is best. LLMs earn their place on the open-ended tasks — summarising or
+extracting from free text — where there's no trained baseline to beat. That
+covers classic ML, hands-on local-LLM use, evaluation, and engineering judgement.
 
 ## Mini-glossary
 
