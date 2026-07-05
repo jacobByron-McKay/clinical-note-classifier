@@ -1,0 +1,3 @@
+[lint.per-file-ignores]
+# compare.py sets the matplotlib backend before importing pyplot.
+"src/compare.py" = ["E402"]
