@@ -1,4 +1,4 @@
-# Clinical note classifier — classic ML vs a local Llama
+# Clinical note classifier - classic ML vs a local Llama
 
 Classify free-text patient descriptions into one of 22 clinical diagnoses, and
 answer a practical question along the way: on a real text-classification task,
@@ -21,23 +21,23 @@ these examples use open datasets.*
 
 On a task with labelled data (853 training examples) and a fixed set of
 categories, a fast, cheap, interpretable TF-IDF model **decisively beats an 8B
-LLM** — even with few-shot examples. The point isn't "LLMs are weak"; it's
+LLM** - even with few-shot examples. The point isn't "LLMs are weak"; it's
 **task-tool fit**: reach for an LLM when you lack labelled data or need
 open-ended categories, and use a trained classic model when you have a
-well-defined task with examples. Being able to show *which* is which — with
-numbers — is the skill this project demonstrates.
+well-defined task with examples. Being able to show *which* is which - with
+numbers - is the skill this project demonstrates.
 
 ## What it shows
 
 - classic-ML text classification (TF-IDF n-grams + a linear model)
 - running a local LLM (Llama 3.1 via Ollama) for **zero-shot and few-shot**
   classification, entirely on the GPU
-- **evaluating** an LLM honestly against a baseline — accuracy, macro-F1, speed
+- **evaluating** an LLM honestly against a baseline - accuracy, macro-F1, speed
 - the engineering judgement to pick the right tool rather than the newest one
 
 ## Honest notes
 
-- The LLM here is **Llama-3.1-8B** — the size that fits a consumer 8GB GPU. A
+- The LLM here is **Llama-3.1-8B**: the size that fits a consumer 8GB GPU. A
   larger model (70B) would score higher, but it would be far slower and pricier
   per prediction, and the accuracy/cost/latency conclusion holds. The 8B choice
   is disclosed rather than hidden.
@@ -74,7 +74,7 @@ pytest -q
 
 ## Data
 
-[gretelai/symptom_to_diagnosis](https://huggingface.co/datasets/gretelai/symptom_to_diagnosis)
-— 1,065 free-text patient descriptions labelled with one of 22 diagnoses,
+[gretelai/symptom_to_diagnosis](https://huggingface.co/datasets/gretelai/symptom_to_diagnosis):
+1,065 free-text patient descriptions labelled with one of 22 diagnoses,
 downloaded automatically via `datasets`. Public data; a demonstration, not a
 clinical tool.

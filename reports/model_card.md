@@ -23,10 +23,9 @@ downloaded via the `datasets` library.
 
 ## Approaches
 
-- **Baseline:** TF-IDF (1–2 grams) into a logistic-regression classifier — a
+- **Baseline:** TF-IDF (1-2 grams) into a logistic-regression classifier - a
   classic clinical-text pipeline. Learns from the 853 labelled examples.
-- **LLM:** Llama-3.1-8B via Ollama, run locally on an 8GB GPU, in two modes —
-  zero-shot (label list only) and few-shot (one worked example per class). No
+- **LLM:** Llama-3.1-8B via Ollama, run locally on an 8GB GPU, in two modes -   zero-shot (label list only) and few-shot (one worked example per class). No
   training; the model relies on its pretrained knowledge.
 
 ## Results (held-out test set, 212 examples)
@@ -45,16 +44,16 @@ ulcer vs gastroesophageal reflux disease).
 
 ## When each tool wins
 
-- **Trained classic model** — you have labelled data and a fixed set of
+- **Trained classic model**: you have labelled data and a fixed set of
   categories. Cheaper, faster, more accurate, and interpretable. This task.
-- **LLM** — you lack labelled data (zero-shot), need open-ended or novel
+- **LLM**: you lack labelled data (zero-shot), need open-ended or novel
   categories, or want free-text reasoning/extraction/summarisation. Not this
   task, but the common real-world case for unstructured clinical text.
 
 ## On model size
 
 The LLM here is the 8B model, chosen because it fits a consumer 8GB GPU. A larger
-model (e.g. 70B) would score higher — likely a lot on few-shot — but would be
+model (e.g. 70B) would score higher (likely a lot on few-shot) but would be
 slower and more expensive per prediction, and would not change the core
 conclusion: for a well-defined classification task with training data, a trained
 classic model is usually the better engineering choice. The 8B choice is
@@ -62,7 +61,7 @@ disclosed, not hidden.
 
 ## Limitations
 
-- Small, clean dataset — easier than real clinical notes, so absolute numbers
+- Small, clean dataset - easier than real clinical notes, so absolute numbers
   are optimistic for all approaches.
 - The LLM comparison is bounded by the 8B model and simple prompts; heavier
   prompt engineering or a larger model would shift the LLM numbers up.
